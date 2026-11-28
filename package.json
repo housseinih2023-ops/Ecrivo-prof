@@ -1,0 +1,29 @@
+{
+  "name": "ecrivo",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "prep": "node prep.js",
+    "sync": "node prep.js && npx cap sync"
+  },
+  "dependencies": {
+    "@capacitor-community/speech-recognition": "latest",
+    "@capacitor/android": "latest",
+    "@capacitor/app": "latest",
+    "@capacitor/browser": "latest",
+    "@capacitor/cli": "latest",
+    "@capacitor/core": "latest",
+    "@capacitor/filesystem": "latest",
+    "@capacitor/share": "latest",
+    "@tesseract.js-data/eng": "1.0.0",
+    "@tesseract.js-data/fra": "1.0.0",
+    "html2canvas": "1.4.1",
+    "jspdf": "2.5.1",
+    "jszip": "3.10.1",
+    "mammoth": "1.6.0",
+    "pdfjs-dist": "3.11.174",
+    "qrcode-generator": "1.4.4",
+    "tesseract.js": "5.1.1",
+    "xlsx": "0.18.5"
+  }
+}

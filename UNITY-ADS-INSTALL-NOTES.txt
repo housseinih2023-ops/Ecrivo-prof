@@ -1,0 +1,20 @@
+ECRIVO - UNITY ADS TEST INTEGRATION
+
+Unity Game ID: 800451714
+Rewarded placement: BP_Rewarded_Android
+Interstitial placement: BP_Interstitial_Android
+SDK: com.unity3d.ads:unity-ads:4.22.0
+
+Included changes:
+- index.html: existing 3-ad reward flow now calls the Unity Ads rewarded placement.
+- UnityAdsPlugin.java: Capacitor bridge for Unity initialization, rewarded, and interstitial ads.
+- MainActivity.java: registers SaveFilePlugin and UnityAdsPlugin.
+- package.json: removes the unused Capacitor AdMob plugin dependency.
+- .github/workflows/build-app.yml: builds Android APK and installs Unity Ads SDK/native plugins.
+
+IMPORTANT:
+- Test mode is deliberately ON (testMode:true). Do not switch it off yet.
+- The rewarded placement is connected to Écrivo's existing "watch 3 ads for 24h access" flow.
+- The interstitial native method is installed but is not automatically triggered. We should choose a safe natural pause later; it must never interrupt writing or saving.
+- Before enabling live ads, add an appropriate consent-management flow and review Unity's privacy guidance for the countries where Écrivo is distributed.
+- This package has not been built on GitHub or tested on a device yet.
