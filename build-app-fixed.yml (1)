@@ -1,0 +1,66 @@
+name: Build Écrivo Android APK
+
+on:
+  push:
+    branches: [main, ecrivo-unity-ads]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Install JavaScript dependencies
+        run: npm install --legacy-peer-deps
+
+      - name: Prepare web app
+        run: npm run prep
+
+      - name: Configure Capacitor
+        run: |
+          if [ ! -f capacitor.config.json ] && [ ! -f capacitor.config.ts ] && [ ! -f capacitor.config.js ]; then
+            npx cap init Ecrivo cm.ecrivo.app --web-dir www
+          fi
+
+      - name: Add Android platform
+        run: npx cap add android
+
+      - name: Install Écrivo native plugins and Unity Ads SDK
+        run: |
+          JAVA_DIR="android/app/src/main/java/cm/ecrivo/app"
+          mkdir -p "$JAVA_DIR"
+          test -f SaveFilePlugin.java
+          test -f UnityAdsPlugin.java
+          test -f MainActivity.java
+          cp SaveFilePlugin.java "$JAVA_DIR/SaveFilePlugin.java"
+          cp UnityAdsPlugin.java "$JAVA_DIR/UnityAdsPlugin.java"
+          cp MainActivity.java "$JAVA_DIR/MainActivity.java"
+          grep -q 'com.unity3d.ads:unity-ads' android/app/build.gradle || \
+            sed -i '/^dependencies[[:space:]]*{/a\    implementation "com.unity3d.ads:unity-ads:4.22.0"' android/app/build.gradle
+
+      - name: Sync Capacitor plugins
+        run: npx cap sync android
+
+      - name: Build debug APK
+        run: chmod +x gradlew && ./gradlew assembleDebug
+        working-directory: android
+
+      - name: Upload Écrivo APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: ecrivo-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
